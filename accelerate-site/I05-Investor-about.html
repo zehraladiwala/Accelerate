@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Accelerate · 11a · Investor: about you</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/dc.js" defer></script>
+</head>
+<body>
+<template id="dc-tpl"><x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F3EE}
+a{color:inherit}
+.th-root{transition:background-color .6s ease,color .6s ease}
+.sp-pill,.sp-circ{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease}
+.sp-pair:hover .sp-pill{transform:translateX(-2px)}
+.sp-pair:hover .sp-circ{transform:translateX(4px) rotate(-45deg)}
+.sp-pill:hover,.sp-circ:hover{box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.wf-btn{transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .25s ease,box-shadow .3s ease,border-color .25s ease}
+.wf-btn:hover{transform:translateY(-2px);border-color:var(--fg)}
+.wf-card{transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .3s ease,box-shadow .4s ease,background-color .6s ease}
+.wf-card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 18px 40px rgba(0,0,0,.07)}
+.wf-nav{transition:background-color .25s ease}
+.wf-nav:hover{background-color:var(--soft)}
+.th-btn{transition:background-color .3s ease,transform .4s cubic-bezier(.22,1,.36,1)}
+.th-btn:hover{background-color:var(--soft);transform:rotate(-15deg)}
+.wf-field{transition:border-color .25s ease,box-shadow .25s ease}
+.wf-field:focus{outline:none;border-color:var(--fg);box-shadow:0 0 0 4px rgba(220,211,245,.6)}
+.tip{position:relative;display:inline-flex;vertical-align:middle}
+.tip-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:-6px -4px;padding:0;border:none;background:transparent;border-radius:50%;cursor:help}
+.tip-btn:hover,.tip-btn:focus-visible{background:var(--soft)}
+.tip-box{position:absolute;z-index:20;bottom:calc(100% + 8px);left:50%;width:240px;padding:10px 12px;border-radius:12px;background:var(--tipbg);color:var(--tipfg);font:400 13px/1.45 Inter,sans-serif;text-align:left;text-transform:none;letter-spacing:0;opacity:0;pointer-events:none;transform:translate(-50%,4px);transition:opacity .2s ease,transform .25s cubic-bezier(.22,1,.36,1);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.tip:hover .tip-box,.tip:focus-within .tip-box{opacity:1;transform:translate(-50%,0)}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+aside.app-side{view-transition-name:app-side}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+main.app-main{animation:pgIn .5s cubic-bezier(.22,1,.36,1) both}
+main.app-main .sp-in{animation:none}
+.app-side a{transition:background .25s ease,color .25s ease}
+@media (prefers-reduced-motion: reduce){main.app-main{animation:none}}
+@keyframes cgDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,30px) scale(1.08)}}
+.cg-a{animation:cgDrift 26s ease-in-out infinite}
+.cg-b{animation:cgDrift 32s ease-in-out infinite reverse}
+.sw-card{will-change:transform}
+.sw-btn{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.sw-btn:hover{transform:scale(1.1);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.sw-btn:active{transform:scale(.95)}
+@keyframes spUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.sp-in{animation:spUp .9s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion: reduce){.sp-in{animation:none}}
+</style>
+</helmet>
+<div class="th-root" style="width: 100%; min-width: 0; min-height: 900px; font-family: Inter, system-ui, sans-serif; color: var(--fg); background: var(--bg); font-size: 15px; {{themeVars}}; position: relative; isolation: isolate; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden"><div class="cg-a" style="position: absolute; right: -220px; top: -260px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(185,168,242,0.55) 0%, rgba(185,168,242,0) 68%); filter: blur(40px); opacity: var(--glow)"></div><div class="cg-b" style="position: absolute; left: -240px; bottom: -280px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(221,232,176,0.7) 0%, rgba(221,232,176,0) 68%); filter: blur(40px); opacity: var(--glow)"></div></div>
+<header style="max-width: 1200px; margin: 0 auto; padding: 22px 40px; display: flex; justify-content: space-between; align-items: center; gap: 16px"><a href="/" style="display: flex; align-items: center; gap: 10px; color: var(--fg); text-decoration: none"><span style="width: 32px; height: 32px; border-radius: 10px; background: #DCD3F5; display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: #0E0E0E"><circle cx="9" cy="12" r="6"></circle><circle cx="15" cy="12" r="6"></circle></svg></span><span style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 18px; letter-spacing: -0.02em">Accelerate</span></a><div style="display: flex; align-items: center; gap: 14px"><a class="wf-nav" href="/13-Help" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 14px; color: var(--mute); text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>Need help?</a></div></header>
+<div style="max-width: 1200px; margin: 0 auto; padding: 4px 40px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div><a class="wf-nav" href="/01-Sign-up" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 10px; margin-left: -10px; border-radius: 999px; color: var(--fg); text-decoration: none; font-weight: 500; font-size: 14px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Back</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; justify-content: center">
+<div style="flex: 1 1 560px; max-width: 680px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--mute)"><span style="font-weight: 600; color: var(--fg)">About you</span><span>Step 1 of 3</span></div><div style="display: flex; gap: 6px"><span style="flex: 1; height: 4px; border-radius: 4px; background: var(--ink)"></span><span style="flex: 1; height: 4px; border-radius: 4px; background: var(--fill)"></span><span style="flex: 1; height: 4px; border-radius: 4px; background: var(--fill)"></span></div></div>
+<div class="sp-in" style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 8px"><h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 40px; line-height: 1.05; letter-spacing: -0.035em">About <em style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em">you.</em></h1></div><p style="margin: 0; color: var(--mute); font-size: 16px">Founders see this on your profile.</p></div>
+<div class="wf-card" style="padding: 24px; border-radius: 22px; background: var(--surf); border: 1px solid var(--line); box-sizing: border-box; "><div style="display: flex; flex-direction: column; gap: 18px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 34px; height: 34px; border-radius: 10px; background: var(--soft); display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"></path></svg></span><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 20px; letter-spacing: -0.02em">You</h2></div><div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap"><span style="position: relative; flex: none"><sc-if value="{{fhi_me}}" hint-placeholder-val="{{ false }}"><img src="{{fi_me}}" alt="" style="width: 88px; height: 88px; border-radius: 48px; object-fit: cover"></sc-if><sc-if value="{{fni_me}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 88px; height: 88px; border-radius: 48px; background: #DDE8B0; color: #0E0E0E; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 26px">DP</span></sc-if></span><div style="display: flex; flex-direction: column; gap: 8px"><label class="wf-btn" style="position: relative; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line2); font-size: 13px; font-weight: 500; cursor: pointer"><input type="file" accept="image/*" onChange="{{fu_me}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><rect x="3" y="4" width="18" height="16" rx="2"></rect><circle cx="9" cy="10" r="2"></circle><path d="M21 16l-5-5-9 9"></path></svg>Add your photo</label><span style="font-size: 12px; color: var(--mute2)">PNG or JPG. No photo? We'll use your initials.</span></div></div><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; gap: 6px"><label for="fname" style="font-size: 14px; font-weight: 600; color: var(--fg)">Full name</label></div><input id="fname" class="wf-field" type="text" placeholder="Deep Patel" style="height: 50px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--line2); border-radius: 14px; background: var(--surf); font: 400 15px Inter, sans-serif; color: var(--fg)"></div><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; gap: 6px"><label for="city" style="font-size: 14px; font-weight: 600; color: var(--fg)">City</label></div><input id="city" class="wf-field" type="text" placeholder="Mumbai" style="height: 50px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--line2); border-radius: 14px; background: var(--surf); font: 400 15px Inter, sans-serif; color: var(--fg)"></div><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; gap: 6px"><label for="li" style="font-size: 14px; font-weight: 600; color: var(--fg)">LinkedIn</label></div><input id="li" class="wf-field" type="text" placeholder="linkedin.com/in/…" style="height: 50px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--line2); border-radius: 14px; background: var(--surf); font: 400 15px Inter, sans-serif; color: var(--fg)"></div><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; gap: 6px"><label for="phone" style="font-size: 14px; font-weight: 600; color: var(--fg)">Phone</label></div><input id="phone" class="wf-field" type="text" placeholder="+91" style="height: 50px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--line2); border-radius: 14px; background: var(--surf); font: 400 15px Inter, sans-serif; color: var(--fg)"></div></div><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; align-items: baseline"><div style="display: flex; align-items: center; gap: 6px"><label for="bio" style="font-size: 14px; font-weight: 600; color: var(--fg)">About you, in 2–3 lines</label></div><span style="font-size: 12px; color: var(--mute2)">2–3 lines</span></div><textarea id="bio" class="wf-field" placeholder="e.g. Product leader turned angel. I back founders building for small businesses." style="min-height: 78px; box-sizing: border-box; padding: 13px 16px; border: 1px solid var(--line2); border-radius: 14px; background: var(--surf); font: 400 15px Inter, sans-serif; color: var(--fg); resize: vertical"></textarea></div></div></div>
+<div class="wf-card" style="padding: 24px; border-radius: 22px; background: var(--surf); border: 1px solid var(--line); box-sizing: border-box; "><div style="display: flex; flex-direction: column; gap: 18px"><div style="display: flex; align-items: center; gap: 10px"><span style="width: 34px; height: 34px; border-radius: 10px; background: var(--soft); display: flex; align-items: center; justify-content: center"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5h6v2"></path></svg></span><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 20px; letter-spacing: -0.02em">Your investing</h2></div><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; gap: 6px"><label for="firm" style="font-size: 14px; font-weight: 600; color: var(--fg)">Firm, fund or network (if any) <span style="font-weight: 400; color: var(--mute2)">(optional)</span></label></div><input id="firm" class="wf-field" type="text" placeholder="e.g. Deccan Angels" style="height: 50px; box-sizing: border-box; padding: 0 16px; border: 1px solid var(--line2); border-radius: 14px; background: var(--surf); font: 400 15px Inter, sans-serif; color: var(--fg)"></div><div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 14px; font-weight: 600; color: var(--fg)">Years investing</span></div></div><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><button type="button" onClick="{{pk_yrs_0}}" aria-pressed="{{ap_yrs_0}}" style="{{cs_yrs_0}}">Under 1</button><button type="button" onClick="{{pk_yrs_1}}" aria-pressed="{{ap_yrs_1}}" style="{{cs_yrs_1}}">1–3</button><button type="button" onClick="{{pk_yrs_2}}" aria-pressed="{{ap_yrs_2}}" style="{{cs_yrs_2}}">3–5</button><button type="button" onClick="{{pk_yrs_3}}" aria-pressed="{{ap_yrs_3}}" style="{{cs_yrs_3}}">5+</button></div></div><div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 14px; font-weight: 600; color: var(--fg)">Startups you've backed</span></div></div><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><button type="button" onClick="{{pk_backed_0}}" aria-pressed="{{ap_backed_0}}" style="{{cs_backed_0}}">None yet</button><button type="button" onClick="{{pk_backed_1}}" aria-pressed="{{ap_backed_1}}" style="{{cs_backed_1}}">1–5</button><button type="button" onClick="{{pk_backed_2}}" aria-pressed="{{ap_backed_2}}" style="{{cs_backed_2}}">6–15</button><button type="button" onClick="{{pk_backed_3}}" aria-pressed="{{ap_backed_3}}" style="{{cs_backed_3}}">15+</button></div></div><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; justify-content: space-between; align-items: baseline"><div style="display: flex; align-items: center; gap: 6px"><label for="past" style="font-size: 14px; font-weight: 600; color: var(--fg)">Some startups you've backed</label></div><span style="font-size: 12px; color: var(--mute2)">1–2 lines</span></div><textarea id="past" class="wf-field" placeholder="Name, stage and year. Optional." style="min-height: 78px; box-sizing: border-box; padding: 13px 16px; border: 1px solid var(--line2); border-radius: 14px; background: var(--surf); font: 400 15px Inter, sans-serif; color: var(--fg); resize: vertical"></textarea></div></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 20px; border-top: 1px solid var(--line)"><a class="wf-btn" href="/01-Sign-up" style="display: inline-flex; align-items: center; gap: 8px;  min-height: 46px; padding: 0 22px; border-radius: 999px; background: transparent; color: var(--fg); border: 1px solid var(--line2); font-weight: 500; font-size: 14px; text-decoration: none; white-space: nowrap"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Back</a><a class="wf-btn" href="/06-Investor-onboarding" style="display: inline-flex; align-items: center; gap: 8px;  min-height: 46px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink); font-weight: 500; font-size: 14px; text-decoration: none; white-space: nowrap">Next<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+</div>
+<div class="sp-in" style="flex: 1 1 280px; max-width: 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px; animation-delay: .15s; position: sticky; top: 24px"><div class="wf-card" style="padding: 22px; border-radius: 22px; background: radial-gradient(90% 120% at 0% 0%, rgba(221,232,176,0.55) 0%, rgba(221,232,176,0) 60%), radial-gradient(90% 120% at 100% 100%, rgba(185,168,242,0.45) 0%, rgba(185,168,242,0) 60%), #DCD3F5; color: #0E0E0E; display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: #0E0E0E"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c0-3.3 2.9-5.5 6.5-5.5s6.5 2.2 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20c0-2.6-1.6-4.5-4-5.2"></path></svg><span style="font-weight: 600">Why we ask</span></div><p style="margin: 0; font-size: 14px; line-height: 1.55; color: #2E2E2A">Founders pick investors they trust. A real photo and a short story get more replies.</p></div></div>
+</div>
+</div>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":1440,"height":1450}}'>
+class Component extends DCLogic {
+  componentDidMount() { try { var t = window.localStorage.getItem('acc-theme'); if (t === 'light' || t === 'dark') this.setState({ theme: t }); } catch (e) {} }
+  setTheme(t) { this.setState({ theme: t }); try { window.localStorage.setItem('acc-theme', t); } catch (e) {} }
+
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var THEMES = { light: '--bg: #F5F3EE; --fg: #0E0E0E; --mute: #4A4A45; --mute2: #6B6B66; --line: #E4E1D8; --line2: #CFCBC0; --surf: #FFFFFF; --soft: #F1EFEA; --fill: #E8E5DD; --ink: #0E0E0E; --on-ink: #FFFFFF; --tipbg: #0E0E0E; --tipfg: #FFFFFF; --glow: 0.7;', dark: '--bg: #0F0F11; --fg: #EDEBE5; --mute: #A9A9B2; --mute2: #85858E; --line: rgba(255,255,255,0.09); --line2: rgba(255,255,255,0.18); --surf: #18181C; --soft: #212126; --fill: #2A2A30; --ink: #EDEBE5; --on-ink: #0E0E0E; --tipbg: #EDEBE5; --tipfg: #0E0E0E; --glow: 0.22;' };
+    var theme = st.theme || this.props.theme || 'light';
+    var dk = theme === 'dark';
+    var R = { themeVars: THEMES[theme], isDark: dk, isLight: !dk, setLight: function () { self.setTheme('light'); }, setDark: function () { self.setTheme('dark'); } };
+
+    var G = {"yrs": {"n": 4, "multi": false, "def": [], "on": "display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 17px; border-radius: 999px; background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink); font: 500 14px Inter, sans-serif; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease", "off": "display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 17px; border-radius: 999px; background: var(--surf); color: var(--fg); border: 1px solid var(--line2); font: 400 14px Inter, sans-serif; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease"}, "backed": {"n": 4, "multi": false, "def": [], "on": "display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 17px; border-radius: 999px; background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink); font: 500 14px Inter, sans-serif; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease", "off": "display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 17px; border-radius: 999px; background: var(--surf); color: var(--fg); border: 1px solid var(--line2); font: 400 14px Inter, sans-serif; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease"}}, FILES = [["me", true]], TOGS = {};
+    R.stop = function (e) { if (e && e.stopPropagation) e.stopPropagation(); };
+    var selOf = function (g) { var v = st['g_' + g]; return v ? v : G[g].def; };
+    Object.keys(G).forEach(function (g) {
+      var cur = selOf(g), cfg = G[g];
+      R['first_' + g] = cur.length ? cur[0] : -1;
+      for (var i = 0; i < cfg.n; i++) (function (i) {
+        var on = cur.indexOf(i) >= 0;
+        R['cs_' + g + '_' + i] = on ? cfg.on : cfg.off;
+        R['ap_' + g + '_' + i] = on ? 'true' : 'false';
+        R['on_' + g + '_' + i] = on; R['of_' + g + '_' + i] = !on;
+        R['pk_' + g + '_' + i] = function (e) {
+          var c = selOf(g).slice(), at = c.indexOf(i), o = {};
+          if (cfg.multi) { if (at >= 0) c.splice(at, 1); else c.push(i); } else { c = [i]; }
+          o['g_' + g] = c; self.setState(o);
+        };
+      })(i);
+    });
+    FILES.forEach(function (f) {
+      var k = f[0], isImg = f[1];
+      var nm = st['fn_' + k] || '', im = st['fi_' + k] || '';
+      R['fn_' + k] = nm; R['fd_' + k] = !!nm; R['fe_' + k] = !nm;
+      R['fi_' + k] = im; R['fhi_' + k] = !!im; R['fni_' + k] = !im;
+      R['fu_' + k] = function (e) {
+        var file = e && e.target && e.target.files && e.target.files[0];
+        if (!file) return;
+        var o = {}; o['fn_' + k] = file.name; self.setState(o);
+        if (isImg && window.FileReader) {
+          var rd = new FileReader();
+          rd.onload = function () { var o2 = {}; o2['fi_' + k] = rd.result; self.setState(o2); };
+          rd.readAsDataURL(file);
+        }
+      };
+    });
+    Object.keys(TOGS).forEach(function (k) {
+      var v = st['t_' + k]; if (v == null) v = TOGS[k];
+      R['t_' + k] = v; R['tn_' + k] = !v; R['ta_' + k] = v ? 'true' : 'false';
+      R['tg_' + k] = function () { var c = (self.state || {})['t_' + k]; if (c == null) c = TOGS[k]; var o = {}; o['t_' + k] = !c; self.setState(o); };
+      R['sw_' + k] = 'position: relative; width: 46px; height: 28px; flex: none; border-radius: 999px; border: none; cursor: pointer; padding: 0; transition: background .2s ease; background: ' + (v ? 'var(--ink)' : 'var(--fill)');
+      R['sk_' + k] = 'position: absolute; top: 3px; left: ' + (v ? '21px' : '3px') + '; width: 22px; height: 22px; border-radius: 50%; transition: left .2s ease; background: ' + (v ? 'var(--on-ink)' : 'var(--surf)') + '; box-shadow: 0 1px 3px rgba(0,0,0,0.2)';
+    });
+
+    return R;
+  }
+}
+</script>
+</body>
+</html>
