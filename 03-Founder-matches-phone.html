@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Accelerate · 08 · Founder: matches (swipe)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>(function(){var p=location.pathname.replace(/\/$/,'')||'/';var ph=/-phone$/.test(p);var narrow=window.innerWidth<700;
+if(narrow&&!ph){location.replace((p=='/'?'/Home-v5':p)+'-phone'+location.search+location.hash)}
+else if(!narrow&&ph){var d=p.replace(/-phone$/,'');location.replace((d=='/Home-v5'?'/':d)+location.search+location.hash)}})();</script>
+<style>.th-root{overflow-y:auto!important;overflow-x:hidden!important;width:100%!important;height:100dvh!important;-webkit-overflow-scrolling:touch}body{margin:0}</style>
+<script src="/dc.js" defer></script>
+</head>
+<body>
+<template id="dc-tpl"><x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F3EE}
+a{color:inherit}
+.th-root{transition:background-color .6s ease,color .6s ease}
+.sp-pill,.sp-circ{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease}
+.sp-pair:hover .sp-pill{transform:translateX(-2px)}
+.sp-pair:hover .sp-circ{transform:translateX(4px) rotate(-45deg)}
+.sp-pill:hover,.sp-circ:hover{box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.wf-btn{transition:transform .35s cubic-bezier(.22,1,.36,1),background-color .25s ease,box-shadow .3s ease,border-color .25s ease}
+.wf-btn:hover{transform:translateY(-2px);border-color:var(--fg)}
+.wf-card{transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .3s ease,box-shadow .4s ease,background-color .6s ease}
+.wf-card:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 18px 40px rgba(0,0,0,.07)}
+.wf-nav{transition:background-color .25s ease}
+.wf-nav:hover{background-color:var(--soft)}
+.th-btn{transition:background-color .3s ease,transform .4s cubic-bezier(.22,1,.36,1)}
+.th-btn:hover{background-color:var(--soft);transform:rotate(-15deg)}
+.wf-field{transition:border-color .25s ease,box-shadow .25s ease}
+.wf-field:focus{outline:none;border-color:var(--fg);box-shadow:0 0 0 4px rgba(220,211,245,.6)}
+.tip{position:relative;display:inline-flex;vertical-align:middle}
+.tip-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin:-6px -4px;padding:0;border:none;background:transparent;border-radius:50%;cursor:help}
+.tip-btn:hover,.tip-btn:focus-visible{background:var(--soft)}
+.tip-box{position:absolute;z-index:20;bottom:calc(100% + 8px);left:50%;width:240px;padding:10px 12px;border-radius:12px;background:var(--tipbg);color:var(--tipfg);font:400 13px/1.45 Inter,sans-serif;text-align:left;text-transform:none;letter-spacing:0;opacity:0;pointer-events:none;transform:translate(-50%,4px);transition:opacity .2s ease,transform .25s cubic-bezier(.22,1,.36,1);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.tip:hover .tip-box,.tip:focus-within .tip-box{opacity:1;transform:translate(-50%,0)}
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.35s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+aside.app-side{view-transition-name:app-side}
+@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+main.app-main{animation:pgIn .5s cubic-bezier(.22,1,.36,1) both}
+main.app-main .sp-in{animation:none}
+.app-side a{transition:background .25s ease,color .25s ease}
+@media (prefers-reduced-motion: reduce){main.app-main{animation:none}}
+@keyframes cgDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,30px) scale(1.08)}}
+.cg-a{animation:cgDrift 26s ease-in-out infinite}
+.cg-b{animation:cgDrift 32s ease-in-out infinite reverse}
+.sw-card{will-change:transform}
+.sw-btn{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.sw-btn:hover{transform:scale(1.1);box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.sw-btn:active{transform:scale(.95)}
+@keyframes spUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.sp-in{animation:spUp .9s cubic-bezier(.22,1,.36,1) both}
+@media (prefers-reduced-motion: reduce){.sp-in{animation:none}}
+
+.th-root{container-type:inline-size;container-name:page}
+@container page (max-width: 760px){
+  .app-shell{flex-direction:column !important;flex-wrap:nowrap !important}
+  .app-side{order:2;position:sticky;bottom:0;z-index:20;flex:none !important;max-width:none !important;width:100%;padding:6px 6px 8px !important;gap:0 !important;border-right:none !important;border-top:1px solid var(--line);flex-direction:row !important;box-shadow:0 -8px 24px rgba(0,0,0,0.06)}
+  .app-logo,.app-user{display:none !important}
+  .app-nav{flex-direction:row !important;justify-content:space-around;width:100%;gap:2px !important}
+  .app-nav a{flex:1 1 0;min-width:0;flex-direction:column !important;justify-content:center;gap:3px !important;min-height:54px !important;padding:4px 2px !important;border-radius:14px !important;font-size:10px !important;line-height:1.15;text-align:center}
+  .app-main{padding:16px 16px 28px !important;gap:18px !important}
+  .app-top{display:flex !important}
+  .th-root h1{font-size:32px !important;line-height:1.08 !important}
+  .th-root h2[style*="font-size: 42px"]{font-size:30px !important}
+  .th-root [style*="grid-template-columns: repeat(4"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .th-root [style*="grid-template-columns: repeat(3"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+  .th-root [style*="grid-template-columns: 1.4fr 1fr 1fr 0.8fr"]{grid-template-columns:1fr 1fr !important}
+  .th-root [style*="grid-template-columns: 28px"]{grid-template-columns:1fr !important}
+  .th-root [style*="padding: 22px 40px"]{padding:16px 18px !important}
+  .th-root [style*="padding: 4px 40px"],.th-root [style*="padding: 8px 40px"]{padding-left:18px !important;padding-right:18px !important}
+  .th-root [style*="position: sticky; top: 24px"]{position:static !important}
+  .th-root [style*="max-width: 340px"],.th-root [style*="max-width: 320px"],.th-root [style*="max-width: 380px"]{max-width:none !important}
+  .th-root [style*="padding: 40px; border-radius: 32px"]{padding:22px !important;border-radius:24px !important}
+  .th-root [style*="padding: 32px; border-radius: 28px"]{padding:20px !important}
+  .th-root [style*="width: 180px; flex: none"]{width:100% !important}
+  .th-root [style*="align-items: flex-start; gap: 16px; padding: 16px 0; border-top"]{flex-wrap:wrap !important}
+  .chat-list{display:none !important}
+  .th-root [style*="max-width: 62%"]{max-width:85% !important}
+  .sw-card{flex-direction:column !important}
+  .sw-card > div:first-child{width:100% !important;height:230px !important;flex:none !important}
+  .th-root [style*="max-width: 760px; height: 600px"]{height:660px !important}
+  .th-root [style*="min-height: 760px"]{min-height:0 !important}
+}
+@container page (max-width: 480px){
+  .th-root h1{font-size:28px !important}
+  .th-root [style*="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"]{grid-template-columns:minmax(0,1fr) !important}
+  .th-root [style*="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px"]{grid-template-columns:minmax(0,1fr) !important}
+  .th-root [style*="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px"]{grid-template-columns:minmax(0,1fr) !important}
+  .th-root [style*="grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px"]{grid-template-columns:minmax(0,1fr) !important}
+}
+
+@container page (min-width: 1680px){
+  .app-main > *{width:100%;max-width:1400px;margin-left:auto;margin-right:auto}
+  .th-root{font-size:16px}
+}
+@container page (min-width: 2200px){
+  .app-main > *{max-width:1600px}
+}
+
+html,body{min-height:100%}
+.app-shell{height:100vh;overflow:hidden}
+.app-side{height:100vh;overflow-y:auto;align-self:stretch}
+.app-main{height:100vh;overflow-y:auto}
+.app-main > *{flex-shrink:0}
+.app-main > .chat-wrap{flex:1 1 auto;height:auto !important;min-height:0 !important}
+@container page (max-width: 760px){
+  .app-shell{height:auto !important;overflow:visible !important}
+  .app-side,.app-main{height:auto !important;overflow:visible !important}
+  .app-main > .chat-wrap{flex:none;height:calc(100vh - 190px) !important;min-height:460px !important}
+}
+</style>
+</helmet>
+<div class="th-root" style="width: 390px; height: 844px; overflow-y: auto; overflow-x: hidden; box-sizing: border-box; min-width: 0; font-family: Inter, system-ui, sans-serif; color: var(--fg); background: var(--bg); font-size: 15px; {{themeVars}}; position: relative; isolation: isolate">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden"><div class="cg-a" style="position: absolute; right: -220px; top: -260px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(185,168,242,0.55) 0%, rgba(185,168,242,0) 68%); filter: blur(40px); opacity: var(--glow)"></div><div class="cg-b" style="position: absolute; left: -240px; bottom: -280px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(221,232,176,0.7) 0%, rgba(221,232,176,0) 68%); filter: blur(40px); opacity: var(--glow)"></div></div>
+<div class="app-shell" style="display: flex; flex-wrap: wrap; min-height: 100vh">
+<aside class="app-side" style="flex: 1 1 240px; max-width: 260px; box-sizing: border-box; padding: 24px 16px; background: var(--surf); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 28px">
+<div class="app-logo" style="padding: 0 8px"><a href="/Home-v5-phone" aria-label="Accelerate home" style="display: flex; align-items: center; gap: 10px; color: var(--fg); text-decoration: none"><svg width="30" height="30" viewBox="92 95 889 882" aria-hidden="true" style="flex: none; display: block"><path d="M980.368 974.975L886.54 826.058L670.345 478.829L636.015 418.19L587.785 329.387L462.364 95.1335H92V257.85H317.956C342.598 259.111 359.616 283.493 358.458 305.877C357.194 329.734 338.66 348.755 314.334 349.806L92 349.911V976.761H516.492L516.702 622.702C515.018 592.12 536.816 566.792 566.934 564.585C594.524 562.589 623.799 584.553 623.905 615.345L624.326 976.761H979.842C981.105 976.761 981.316 975.605 980.263 974.975H980.368ZM358.216 885.646C358.216 915.387 331.994 936.406 304.72 936.406C277.867 936.406 251.224 915.072 251.119 886.171L250.487 549.242C250.487 518.87 272.601 494.593 302.719 493.122C330.731 491.861 358.321 514.666 358.321 544.723V885.54L358.216 885.646Z" fill="currentColor"></path></svg></a></div>
+<nav class="app-nav" aria-label="App" style="display: flex; flex-direction: column; gap: 4px">
+<a href="/03-Founder-matches-phone" style="display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; border-radius: 999px; background: var(--ink); color: var(--on-ink); text-decoration: none; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><circle cx="9" cy="12" r="6"></circle><circle cx="15" cy="12" r="6"></circle></svg>Matches</a>
+<a class="wf-nav" href="/05-Intros-phone" style="display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; border-radius: 999px; color: var(--fg); text-decoration: none; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>Chat</a>
+<a class="wf-nav" href="/16-My-pitch-phone" style="display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; border-radius: 999px; color: var(--fg); text-decoration: none; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M4 20h4L20 8l-4-4L4 16z"></path></svg>My pitch</a>
+<a class="wf-nav" href="/14-Pitch-school-phone" style="display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; border-radius: 999px; color: var(--fg); text-decoration: none; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"></path></svg>Pitch school</a>
+<a class="wf-nav" href="/10-Founder-profile-phone" style="display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; border-radius: 999px; color: var(--fg); text-decoration: none; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"></path></svg>Profile</a>
+<a class="wf-nav" href="/12-Settings-phone" style="display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 16px; border-radius: 999px; color: var(--fg); text-decoration: none; font-weight: 500"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><circle cx="12" cy="12" r="3"></circle><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14 3h-4l-.6 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 0 0 2 1.2L10 21h4l.6-2.6a7 7 0 0 0 2-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"></path></svg>Settings</a>
+</nav>
+<a href="/10-Founder-profile-phone" class="wf-nav app-user" style="margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px 8px; border-radius: 16px; border-top: 1px solid var(--line); color: var(--fg); text-decoration: none"><span aria-hidden="true" style="width: 38px; height: 38px; flex: none; border-radius: 12px; background: #DCD3F5; color: #0E0E0E; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">JD</span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 14px">John Doe</span><span style="font-size: 12px; color: var(--mute2)">Founder · Kirana Pay</span></span></a>
+</aside>
+<main class="app-main" style="flex: 999 1 640px; min-width: 0; box-sizing: border-box; padding: 24px 40px 32px; display: flex; flex-direction: column; gap: 24px">
+<div class="app-top" style="display: none; align-items: center; justify-content: space-between; gap: 12px"><a href="/Home-v5-phone" aria-label="Accelerate home" style="display: flex; align-items: center; gap: 10px; color: var(--fg); text-decoration: none"><svg width="30" height="30" viewBox="92 95 889 882" aria-hidden="true" style="flex: none; display: block"><path d="M980.368 974.975L886.54 826.058L670.345 478.829L636.015 418.19L587.785 329.387L462.364 95.1335H92V257.85H317.956C342.598 259.111 359.616 283.493 358.458 305.877C357.194 329.734 338.66 348.755 314.334 349.806L92 349.911V976.761H516.492L516.702 622.702C515.018 592.12 536.816 566.792 566.934 564.585C594.524 562.589 623.799 584.553 623.905 615.345L624.326 976.761H979.842C981.105 976.761 981.316 975.605 980.263 974.975H980.368ZM358.216 885.646C358.216 915.387 331.994 936.406 304.72 936.406C277.867 936.406 251.224 915.072 251.119 886.171L250.487 549.242C250.487 518.87 272.601 494.593 302.719 493.122C330.731 491.861 358.321 514.666 358.321 544.723V885.54L358.216 885.646Z" fill="currentColor"></path></svg></a><a href="/10-Founder-profile-phone" aria-label="Your profile" style="text-decoration: none"><span aria-hidden="true" style="width: 38px; height: 38px; flex: none; border-radius: 12px; background: #DCD3F5; color: #0E0E0E; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">JD</span></a></div>
+<div style="padding-top: 28px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px"><div class="sp-in" style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 8px"><h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 40px; line-height: 1.05; letter-spacing: -0.035em">Best matches for <em style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em">Kirana Pay.</em></h1></div><p style="margin: 0; color: var(--mute); font-size: 16px">Investors who back startups like yours. Read, then swipe.</p></div><div style="width: 100%; display: flex; flex-direction: column; gap: 14px"><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><button type="button" onClick="{{tg_flt}}" aria-expanded="{{ta_flt}}" class="wf-btn" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--on-ink); font: 600 14px Inter, sans-serif; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M3 5h18l-7 8v6l-4 2v-8z"></path></svg>Filters</button><span style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--soft); font-size: 13px">Fintech</span><span style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--soft); font-size: 13px">₹10L – 50L</span><span style="display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: var(--soft); font-size: 13px">Verified only</span></div><sc-if value="{{t_flt}}" hint-placeholder-val="{{ false }}"><div class="sp-in"><div class="wf-card" style="padding: 24px; border-radius: 22px; background: var(--surf); border: 1px solid var(--line); box-sizing: border-box; width: 100%"><div style="display: flex; flex-direction: column; gap: 20px"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px"><div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 14px; font-weight: 600; color: var(--fg)">Investor type</span></div><span style="font-size: 12px; font-weight: 400; color: var(--mute2)">Pick all that apply</span></div><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><button type="button" onClick="{{pk_fType_0}}" aria-pressed="{{ap_fType_0}}" style="{{cs_fType_0}}">Angel</button><button type="button" onClick="{{pk_fType_1}}" aria-pressed="{{ap_fType_1}}" style="{{cs_fType_1}}">Angel network</button><button type="button" onClick="{{pk_fType_2}}" aria-pressed="{{ap_fType_2}}" style="{{cs_fType_2}}">Micro-VC</button><button type="button" onClick="{{pk_fType_3}}" aria-pressed="{{ap_fType_3}}" style="{{cs_fType_3}}">VC fund</button></div></div><div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 14px; font-weight: 600; color: var(--fg)">Cheque size</span></div><span style="font-size: 12px; font-weight: 400; color: var(--mute2)">Pick all that apply</span></div><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><button type="button" onClick="{{pk_fCheque_0}}" aria-pressed="{{ap_fCheque_0}}" style="{{cs_fCheque_0}}">Under ₹10L</button><button type="button" onClick="{{pk_fCheque_1}}" aria-pressed="{{ap_fCheque_1}}" style="{{cs_fCheque_1}}">₹10L – 50L</button><button type="button" onClick="{{pk_fCheque_2}}" aria-pressed="{{ap_fCheque_2}}" style="{{cs_fCheque_2}}">₹50L – 1Cr</button><button type="button" onClick="{{pk_fCheque_3}}" aria-pressed="{{ap_fCheque_3}}" style="{{cs_fCheque_3}}">Over ₹1Cr</button></div></div><div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 14px; font-weight: 600; color: var(--fg)">Sector</span></div><span style="font-size: 12px; font-weight: 400; color: var(--mute2)">Pick all that apply</span></div><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><button type="button" onClick="{{pk_fSec_0}}" aria-pressed="{{ap_fSec_0}}" style="{{cs_fSec_0}}">Fintech</button><button type="button" onClick="{{pk_fSec_1}}" aria-pressed="{{ap_fSec_1}}" style="{{cs_fSec_1}}">SaaS</button><button type="button" onClick="{{pk_fSec_2}}" aria-pressed="{{ap_fSec_2}}" style="{{cs_fSec_2}}">Any sector</button></div></div><div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px"><div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 14px; font-weight: 600; color: var(--fg)">City</span></div><span style="font-size: 12px; font-weight: 400; color: var(--mute2)">Pick all that apply</span></div><div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><button type="button" onClick="{{pk_fCity_0}}" aria-pressed="{{ap_fCity_0}}" style="{{cs_fCity_0}}">Anywhere</button><button type="button" onClick="{{pk_fCity_1}}" aria-pressed="{{ap_fCity_1}}" style="{{cs_fCity_1}}">Bengaluru</button><button type="button" onClick="{{pk_fCity_2}}" aria-pressed="{{ap_fCity_2}}" style="{{cs_fCity_2}}">Mumbai</button><button type="button" onClick="{{pk_fCity_3}}" aria-pressed="{{ap_fCity_3}}" style="{{cs_fCity_3}}">Delhi NCR</button><button type="button" onClick="{{pk_fCity_4}}" aria-pressed="{{ap_fCity_4}}" style="{{cs_fCity_4}}">Hyderabad</button></div></div></div><div><div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line)"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500; font-size: 15px">Verified investors only</span><span style="font-size: 13px; color: var(--mute2)">Hide anyone still in review</span></div><button type="button" role="switch" aria-label="Verified investors only" aria-checked="{{ta_fVer}}" onClick="{{tg_fVer}}" style="{{sw_fVer}}"><span style="{{sk_fVer}}"></span></button></div><div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line)"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 500; font-size: 15px">Replies within a week</span><span style="font-size: 13px; color: var(--mute2)">Based on past replies</span></div><button type="button" role="switch" aria-label="Replies within a week" aria-checked="{{ta_fFast}}" onClick="{{tg_fFast}}" style="{{sw_fFast}}"><span style="{{sk_fFast}}"></span></button></div></div><div style="display: flex; justify-content: flex-end; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line)"><button type="button" onClick="{{tg_flt}}" class="wf-btn" style="min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line2); background: var(--surf); color: var(--fg); font: 500 14px Inter, sans-serif; cursor: pointer">Close</button><button type="button" onClick="{{tg_flt}}" class="wf-btn" style="min-height: 44px; padding: 0 22px; border-radius: 999px; border: none; background: var(--ink); color: var(--on-ink); font: 600 14px Inter, sans-serif; cursor: pointer">Show results</button></div></div></div></div></sc-if></div></div>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; justify-content: center">
+<div style="flex: 2 1 460px; min-width: 0; display: flex; justify-content: center"><div style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 26px">
+<div onPointerDown="{{dDown}}" onPointerMove="{{dMove}}" onPointerUp="{{dUp}}" onPointerCancel="{{dUp}}" style="position: relative; width: 100%; max-width: 760px; height: 600px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab">
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; border-radius: 26px; border: 1.5px dashed var(--line2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 40px"><span style="width: 56px; height: 56px; border-radius: 50%; background: #DCD3F5; color: #0E0E0E; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: #0E0E0E"><path d="M20 6 9 17l-5-5"></path></svg></span><span style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 24px">You're all caught up</span><span style="font-size: 14px; color: var(--mute); max-width: 340px">New matches arrive every Monday. Change your filters to see more now.</span><button type="button" onClick="{{restart}}" class="wf-btn" style="min-height: 44px; padding: 0 20px; border: 1px solid var(--line2); border-radius: 999px; background: var(--surf); color: var(--fg); font: 500 14px Inter, sans-serif; cursor: pointer">See them again</button></div></sc-if>
+<sc-for list="{{deck}}" as="c" hint-placeholder-count="3">
+<article class="sw-card" style="{{c.style}}">
+<div style="position: relative; width: 290px; flex: none; height: 100%; overflow: hidden; background: #222">
+<img src="{{c.img}}" alt="{{c.name}}" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.6) 100%)"></div>
+<span style="position: absolute; top: 14px; left: 14px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #0E0E0E; font-size: 12px; font-weight: 600"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: #0E0E0E"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>Verified</span>
+<span style="position: absolute; left: 16px; bottom: 14px; display: flex; align-items: baseline; gap: 6px; color: #FFF"><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; font-size: 46px; line-height: 1">{{c.fit}}%</span><span style="font-size: 13px; opacity: 0.9">fit</span></span>
+<span style="position: absolute; top: 24px; left: 20px; z-index: 3; padding: 6px 14px; border-radius: 10px; border: 3px solid #1F8A4C; color: #1F8A4C; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: 0.04em; transform: rotate(-10deg); opacity: {{c.likeOp}}; background: rgba(255,255,255,0.9); pointer-events: none">REQUEST INTRO</span><span style="position: absolute; top: 24px; right: 20px; z-index: 3; padding: 6px 14px; border-radius: 10px; border: 3px solid #C2410C; color: #C2410C; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: 0.04em; transform: rotate(10deg); opacity: {{c.passOp}}; background: rgba(255,255,255,0.9); pointer-events: none">PASS</span>
+</div>
+<div style="position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column">
+<div class="sw-scroll" style="flex: 1; overflow-y: auto; padding: 32px 32px 84px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: -0.02em; line-height: 1.1">{{c.name}}</span>
+<span style="display: flex; align-items: center; gap: 7px; font-size: 15px; color: var(--fg)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><rect x="3" y="7" width="18" height="13" rx="2"></rect><path d="M9 7V5h6v2"></path></svg>{{c.role}}</span>
+<span style="display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--mute)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 8h3M8 12h3M8 16h3"></path></svg>{{c.org}}</span>
+<span style="display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--mute)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{c.city}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{c.tags}}" as="t" hint-placeholder-count="3"><span style="padding: 6px 12px; border-radius: 999px; background: {{t.bg}}; color: #0E0E0E; font-size: 12px; font-weight: 600">{{t.t}}</span></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px"><sc-for list="{{c.stats}}" as="s" hint-placeholder-count="3"><div style="padding: 12px; border-radius: 14px; background: var(--soft); display: flex; flex-direction: column; gap: 3px"><span style="font-size: 11px; color: var(--mute2); text-transform: uppercase; letter-spacing: 0.06em">{{s.k}}</span><span style="font-weight: 600; font-size: 15px">{{s.v}}</span></div></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: var(--mute2); text-transform: uppercase; letter-spacing: 0.08em">About</span><p style="margin: 0; font-size: 14px; line-height: 1.6">{{c.about}}</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 12px; font-weight: 600; color: var(--mute2); text-transform: uppercase; letter-spacing: 0.08em">{{c.listTitle}}</span><sc-for list="{{c.list}}" as="b" hint-placeholder-count="3"><span style="display: flex; gap: 8px; font-size: 14px; line-height: 1.45"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M20 6 9 17l-5-5"></path></svg><span>{{b}}</span></span></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 12px; font-weight: 600; color: var(--mute2); text-transform: uppercase; letter-spacing: 0.08em">Verification</span><span style="font-size: 12px; font-weight: 600">{{c.vScore}}</span></span><div style="height: 6px; border-radius: 6px; background: var(--fill); overflow: hidden"><div style="{{c.vBar}}"></div></div><sc-for list="{{c.verified}}" as="v" hint-placeholder-count="4"><span style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span>{{v.t}}</span><span style="{{v.style}}">{{v.s}}</span></span></sc-for></div>
+<a class="wf-btn" href="/04-Match-detail-phone" style="align-self: stretch; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-size: 15px; font-weight: 600; text-decoration: none">Read full profile <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 76px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 18px; background: linear-gradient(180deg, rgba(0,0,0,0) 0%, var(--surf) 62%); font-size: 12px; color: var(--mute2); pointer-events: none">Scroll for more ↓</div>
+</div>
+</article>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 18px">
+<button type="button" class="sw-btn" onClick="{{pass}}" aria-label="Pass" style="width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--line2); background: var(--surf); color: var(--fg); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+<a class="sw-btn" href="/04-Match-detail-phone" aria-label="Read full profile" style="width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line2); background: var(--surf); color: var(--fg); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><circle cx="12" cy="12" r="9"></circle><path d="M12 16v-4M12 8h.01"></path></svg></a>
+<button type="button" class="sw-btn" onClick="{{save}}" aria-label="Save for later" title="Save for later" style="width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line2); background: var(--surf); color: var(--fg); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"></path></svg></button>
+<button type="button" class="sw-btn" onClick="{{like}}" aria-label="Request intro" style="width: 76px; height: 76px; border-radius: 50%; border: none; background: var(--ink); color: var(--on-ink); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 0 0 6px rgba(220,211,245,0.6)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+</div>
+<span style="font-size: 13px; color: var(--mute2)">Drag right: request intro · Drag left: pass · Bookmark: save for later</span>
+</div></div>
+<div style="flex: 1 1 260px; max-width: 320px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<sc-if value="{{hasLast}}" hint-placeholder-val="{{ false }}"><div style="padding: 16px 18px; border-radius: 18px; background: #DDE8B0; color: #0E0E0E; font-size: 14px; line-height: 1.45; display: flex; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: #0E0E0E"><path d="M20 6 9 17l-5-5"></path></svg><span>Intro requested to <b>{{lastName}}</b>. We'll tell you when they say yes.</span></div></sc-if>
+<div class="wf-card" style="padding: 20px; border-radius: 22px; background: var(--surf); border: 1px solid var(--line); box-sizing: border-box; "><div style="display: flex; flex-direction: column; gap: 12px"><span style="font-weight: 600">Intros requested</span><sc-if value="{{noLiked}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: var(--mute2)">Swipe right on an investor to request an intro.</span></sc-if><sc-for list="{{liked}}" as="l" hint-placeholder-count="0"><div style="display: flex; align-items: center; gap: 10px"><img src="{{l.img}}" alt="" style="width: 36px; height: 36px; border-radius: 10px; object-fit: cover"><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600; font-size: 14px">{{l.name}}</span><span style="font-size: 12px; color: var(--mute2)">{{l.role}}</span></span></div></sc-for></div></div>
+<div class="wf-card" style="padding: 20px; border-radius: 22px; background: var(--surf); border: 1px solid var(--line); box-sizing: border-box; "><div style="display: flex; flex-direction: column; gap: 12px"><span style="display: flex; align-items: center; gap: 8px; font-weight: 600"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1z"></path></svg>Saved for later</span><sc-if value="{{noSaved}}" hint-placeholder-val="{{ true }}"><span style="font-size: 13px; color: var(--mute2)">Tap the bookmark on a card to come back to it later.</span></sc-if><sc-for list="{{savedList}}" as="l" hint-placeholder-count="0"><a class="wf-nav" href="/04-Match-detail-phone" style="display: flex; align-items: center; gap: 10px; padding: 4px; margin: -4px; border-radius: 12px; color: var(--fg); text-decoration: none"><img src="{{l.img}}" alt="" style="width: 36px; height: 36px; border-radius: 10px; object-fit: cover"><span style="flex: 1; display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600; font-size: 14px">{{l.name}}</span><span style="font-size: 12px; color: var(--mute2)">{{l.role}}</span></span><span style="font-size: 12px; font-weight: 600; color: var(--mute)">Open</span></a></sc-for></div></div>
+<div class="wf-card" style="padding: 20px; border-radius: 22px; background: var(--surf); border: 1px solid var(--line); box-sizing: border-box; "><div style="display: flex; flex-direction: column; gap: 12px"><div style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M4 20h4L20 8l-4-4L4 16z"></path></svg><span style="font-weight: 600">Your pitch</span></div><div style="height: 8px; border-radius: 8px; background: var(--fill); overflow: hidden"><div style="width: 70%; height: 100%; background: var(--ink)"></div></div><span style="font-size: 14px; color: var(--mute)">Add a demo link to get more replies.</span><a class="wf-btn" href="/16-My-pitch-phone" style="display: inline-flex; align-items: center; gap: 8px; width: 100%; box-sizing: border-box; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 999px; background: transparent; color: var(--fg); border: 1px solid var(--line2); font-weight: 500; font-size: 14px; text-decoration: none; white-space: nowrap">Improve pitch</a></div></div>
+<div class="wf-card" style="padding: 20px; border-radius: 22px; background: var(--surf); border: 1px solid var(--line); box-sizing: border-box; "><div style="display: flex; flex-direction: column; gap: 10px"><div style="display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg><span style="font-weight: 600">Verified</span><span class="tip"><button type="button" class="tip-btn" aria-label="What is Verified?" style="color: var(--mute2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><circle cx="12" cy="12" r="9"></circle><path d="M12 16v-4M12 8h.01"></path></svg></button><span role="tooltip" class="tip-box">Verified: we checked this person or company is real.</span></span></div><span style="display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 11px; border-radius: 999px; background: var(--soft); font-size: 13px; color: var(--fg)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--fg)"><path d="M20 6 9 17l-5-5"></path></svg>Phone</span><span style="display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 11px; border-radius: 999px; background: var(--soft); font-size: 13px; color: var(--fg)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--fg)"><path d="M20 6 9 17l-5-5"></path></svg>Email</span><span style="display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 11px; border-radius: 999px; background: var(--soft); font-size: 13px; color: var(--fg)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: var(--fg)"><path d="M20 6 9 17l-5-5"></path></svg>LinkedIn</span><span style="font-size: 13px; color: var(--mute2)">Add your government ID to finish.</span></div></div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  componentDidMount() { try { var t = window.localStorage.getItem('acc-theme'); if (t === 'light' || t === 'dark') this.setState({ theme: t }); } catch (e) {} }
+  setTheme(t) { this.setState({ theme: t }); try { window.localStorage.setItem('acc-theme', t); } catch (e) {} }
+
+  fly(dir) {
+    var st = this.state || {};
+    var n = this.peopleCount || 1;
+    var cur = st.i || 0;
+    if (cur >= n) return;
+    var dirs = (st.dirs || []).slice(); dirs[cur] = dir;
+    var liked = (st.liked || []).slice();
+    if (dir === 'r') liked.unshift(cur);
+    var saved = (st.saved || []).slice();
+    if (dir === 's' && saved.indexOf(cur) < 0) saved.unshift(cur);
+    this._px = null;
+    this.setState({ i: cur + 1, dx: 0, dirs: dirs, liked: liked, saved: saved, last: dir === 'r' ? cur : st.last, sent: dir === 'r' ? false : st.sent });
+  }
+  restart() { this.setState({ i: 0, dx: 0, dirs: [] }); }
+
+  renderVals() {
+    var self = this;
+    var st = this.state || {};
+    var THEMES = { light: '--bg: #F5F3EE; --fg: #0E0E0E; --mute: #4A4A45; --mute2: #6B6B66; --line: #E4E1D8; --line2: #CFCBC0; --surf: #FFFFFF; --soft: #F1EFEA; --fill: #E8E5DD; --ink: #0E0E0E; --on-ink: #FFFFFF; --tipbg: #0E0E0E; --tipfg: #FFFFFF; --glow: 0.7;', dark: '--bg: #0F0F11; --fg: #EDEBE5; --mute: #A9A9B2; --mute2: #85858E; --line: rgba(255,255,255,0.09); --line2: rgba(255,255,255,0.18); --surf: #18181C; --soft: #212126; --fill: #2A2A30; --ink: #EDEBE5; --on-ink: #0E0E0E; --tipbg: #EDEBE5; --tipfg: #0E0E0E; --glow: 0.22;' };
+    var theme = st.theme || this.props.theme || 'light';
+    var dk = theme === 'dark';
+    var R = { themeVars: THEMES[theme], isDark: dk, isLight: !dk, setLight: function () { self.setTheme('light'); }, setDark: function () { self.setTheme('dark'); } };
+
+    var people = [{"name": "Meera Iyer", "role": "Angel investor", "org": "Ex-payments lead at a large Indian bank", "city": "Bengaluru", "fit": 94, "img": "/img/1b4aa1efeb7dd734a142c7cbee967820.jpg", "tags": [{"t": "Backs ideas", "bg": "#DCD3F5"}, {"t": "Fintech · SaaS", "bg": "#DDE8B0"}, {"t": "₹10L – 50L", "bg": "#F3D7C4"}], "stats": [{"k": "Investments", "v": "23"}, {"k": "Since", "v": "2017"}, {"k": "Replies in", "v": "~3 days"}], "about": "Built payments products for 12 years, then co-founded a lending startup that was sold in 2019. Now backs first-time founders building for small businesses.", "listTitle": "What she looks for", "list": ["A real problem you have seen up close", "20+ customer talks, even with no product", "Founders who are full-time"], "vScore": "4 of 4 checked", "vBar": "width: 100%; height: 100%; background: var(--ink); border-radius: 6px", "verified": [{"t": "Government ID", "s": "✓ Checked", "style": "font-weight: 600; color: #1F8A4C"}, {"t": "Accredited investor", "s": "✓ Checked", "style": "font-weight: 600; color: #1F8A4C"}, {"t": "Proof of funds", "s": "✓ Checked", "style": "font-weight: 600; color: #1F8A4C"}, {"t": "LinkedIn", "s": "✓ Checked", "style": "font-weight: 600; color: #1F8A4C"}]},{"name": "Arjun Khanna", "role": "Partner", "org": "Northlight Micro-VC · ₹80 Cr fund", "city": "Mumbai", "fit": 89, "img": "/img/f3c655e22724cd5d0d6dac5b3f9ee5f6.jpg", "tags": [{"t": "Leads pre-seed", "bg": "#DCD3F5"}, {"t": "Fintech", "bg": "#DDE8B0"}, {"t": "₹25L – 1Cr", "bg": "#F3D7C4"}], "stats": [{"k": "Investments", "v": "31"}, {"k": "Fund size", "v": "₹80 Cr"}, {"k": "Replies in", "v": "~5 days"}], "about": "Former product head at a consumer fintech. Leads pre-seed rounds and takes a board seat in about half of them.", "listTitle": "What he looks for", "list": ["A working demo or early users", "Clear plan for the first 1,000 customers", "A technical co-founder"], "vScore": "3 of 4 checked", "vBar": "width: 75%; height: 100%; background: var(--ink); border-radius: 6px", "verified": [{"t": "Partner ID", "s": "✓ Checked", "style": "font-weight: 600; color: #1F8A4C"}, {"t": "SEBI-registered fund", "s": "✓ Checked", "style": "font-weight: 600; color: #1F8A4C"}, {"t": "Proof of funds", "s": "Pending", "style": "font-weight: 600; color: var(--mute2)"}, {"t": "LinkedIn", "s": "✓ Checked", "style": "font-weight: 600; color: #1F8A4C"}]},{"name": "Kavya Rao", "role": "Lead investor", "org": "Deccan Angels · 140 angels", "city": "Hyderabad", "fit": 86, "img": "/img/e4d7aa9ba1eba783eb84d8594e726e38.jpg", "tags": [{"t": "First-time founders", "bg": "#DCD3F5"}, {"t": "Any sector", "bg": "#DDE8B0"}, {"t": "Group cheque", "bg": "#F3D7C4"}], "stats": [{"k": "Investments", "v": "48"}, {"k": "Network", "v": "140 angels"}, {"k": "Replies in", "v": "~1 week"}], "about": "Runs a network of 140 angels in South India. The group invests together after a monthly pitch day.", "listTitle": "What she looks for", "list": ["Founders from Tier-2 and Tier-3 cities", "Honest, simple numbers", "A 10-minute pitch"], "vScore": "4 of 4 checked", "vBar": "width: 100%; height: 100%; background: var(--ink); border-radius: 6px", "verified": [{"t": "Government ID", "s": "✓ Checked", "style": "font-weight: 600; color: #1F8A4C"}, {"t": "Network registration", "s": "✓ Checked", "style": "font-weight: 600; color: #1F8A4C"}, {"t": "Proof of funds", "s": "✓ Checked", "style": "font-weight: 600; color: #1F8A4C"}, {"t": "LinkedIn", "s": "✓ Checked", "style": "font-weight: 600; color: #1F8A4C"}]},{"name": "Vikram Sethi", "role": "Principal", "org": "Banyan Seed Fund", "city": "Delhi NCR", "fit": 81, "img": "/img/a6a5e6a1e96fd7aade126cf21e596890.jpg", "tags": [{"t": "Pre-product OK", "bg": "#DCD3F5"}, {"t": "Consumer tech", "bg": "#DDE8B0"}, {"t": "₹50L – 1Cr", "bg": "#F3D7C4"}], "stats": [{"k": "Investments", "v": "17"}, {"k": "Since", "v": "2020"}, {"k": "Replies in", "v": "~4 days"}], "about": "Ex-founder of a D2C brand. Backs consumer startups early and helps with brand and first hires.", "listTitle": "What he looks for", "list": ["A big consumer market", "Strong brand sense", "A clear first-year plan"], "vScore": "3 of 4 checked", "vBar": "width: 75%; height: 100%; background: var(--ink); border-radius: 6px", "verified": [{"t": "Government ID", "s": "✓ Checked", "style": "font-weight: 600; color: #1F8A4C"}, {"t": "SEBI-registered fund", "s": "✓ Checked", "style": "font-weight: 600; color: #1F8A4C"}, {"t": "Proof of funds", "s": "✓ Checked", "style": "font-weight: 600; color: #1F8A4C"}, {"t": "LinkedIn", "s": "Pending", "style": "font-weight: 600; color: var(--mute2)"}]}];
+    self.peopleCount = people.length;
+    var n = people.length, i = st.i || 0, dx = st.dx || 0, dirs = st.dirs || [];
+    var deck = [];
+    for (var j = 0; j < n; j++) {
+      var p = people[j], o = {};
+      for (var key in p) o[key] = p[key];
+      var off = j - i, dragging = off === 0 && self._drag;
+      var tf, op = 1, like = 0, pass = 0;
+      if (off < 0) {
+        var r = dirs[j] === 'r';
+        tf = dirs[j] === 's' ? 'translate(0, -620px) scale(0.85)' : 'translate(' + (r ? 1100 : -1100) + 'px, 40px) rotate(' + (r ? 18 : -18) + 'deg)'; op = 0;
+        like = r ? 1 : 0; pass = (r || dirs[j] === 's') ? 0 : 1;
+      } else if (off === 0) {
+        tf = 'translate(' + dx + 'px, 0) rotate(' + (dx / 30) + 'deg)';
+        like = Math.max(0, Math.min(1, dx / 110)); pass = Math.max(0, Math.min(1, -dx / 110));
+      } else {
+        var d = Math.min(off, 3);
+        tf = 'translateY(' + (d * 14) + 'px) scale(' + (1 - d * 0.04) + ')'; op = off > 2 ? 0 : (off === 2 ? 0.55 : 1);
+      }
+      o.likeOp = String(like); o.passOp = String(pass);
+      o.style = 'position: absolute; inset: 0; display: flex; border-radius: 26px; overflow: hidden; background: var(--surf); border: 1px solid var(--line); box-shadow: 0 ' + (off === 0 ? 26 : 8) + 'px ' + (off === 0 ? 60 : 24) + 'px rgba(0,0,0,' + (off === 0 ? 0.16 : 0.08) + '); z-index: ' + (n - j + 1) + '; transform: ' + tf + '; opacity: ' + op + '; pointer-events: ' + (off === 0 ? 'auto' : 'none') + '; transition: ' + (dragging ? 'none' : 'transform .5s cubic-bezier(.22,1,.36,1), opacity .45s ease');
+      deck.push(o);
+    }
+    R.deck = deck;
+    R.done = i >= n; R.notDone = i < n;
+    R.left = String(Math.max(0, n - i));
+    R.restart = function () { self.restart(); };
+    R.pass = function () { self.fly('l'); };
+    R.like = function () { self.fly('r'); };
+    R.save = function () { self.fly('s'); };
+    var savedL = (st.saved || []).map(function (ix) { return { name: people[ix].name, img: people[ix].img, role: people[ix].role }; });
+    R.savedList = savedL; R.hasSaved = savedL.length > 0; R.noSaved = savedL.length === 0;
+    R.dDown = function (e) {
+      if (e.button != null && e.button !== 0) return;
+      var t = e.target;
+      if (t && t.closest && (t.closest('a') || t.closest('button'))) return;
+      self._px = e.clientX; self._py = e.clientY; self._drag = false;
+    };
+    R.dMove = function (e) {
+      if (self._px == null) return;
+      var ddx = e.clientX - self._px, ddy = e.clientY - (self._py || 0);
+      if (!self._drag) {
+        if (Math.abs(ddx) < 8) return;
+        if (Math.abs(ddy) > Math.abs(ddx)) { self._px = null; return; }
+        self._drag = true;
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {}
+      }
+      self.setState({ dx: ddx });
+    };
+    R.dUp = function () { if (self._px == null) return; var d = (self.state || {}).dx || 0; self._px = null; var wasDrag = self._drag; self._drag = false; if (!wasDrag) return; if (d > 110) self.fly('r'); else if (d < -110) self.fly('l'); else self.setState({ dx: 0 }); };
+    var liked = (st.liked || []).map(function (ix) { return { name: people[ix].name, img: people[ix].img, role: people[ix].role }; });
+    R.liked = liked; R.hasLiked = liked.length > 0; R.noLiked = liked.length === 0;
+    var last = st.last != null ? people[st.last] : null;
+    R.hasLast = !!last; R.lastName = last ? last.name : ''; R.lastFirst = last ? last.name.split(' ')[0] : '';
+    R.sent = !!st.sent; R.notSent = !st.sent; R.send = function () { self.setState({ sent: true }); };
+
+    var G = {"fType": {"n": 4, "multi": true, "def": [0, 1, 2, 3], "on": "display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 17px; border-radius: 999px; background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink); font: 500 14px Inter, sans-serif; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease", "off": "display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 17px; border-radius: 999px; background: var(--surf); color: var(--fg); border: 1px solid var(--line2); font: 400 14px Inter, sans-serif; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease"}, "fCheque": {"n": 4, "multi": true, "def": [1], "on": "display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 17px; border-radius: 999px; background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink); font: 500 14px Inter, sans-serif; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease", "off": "display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 17px; border-radius: 999px; background: var(--surf); color: var(--fg); border: 1px solid var(--line2); font: 400 14px Inter, sans-serif; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease"}, "fSec": {"n": 3, "multi": true, "def": [0], "on": "display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 17px; border-radius: 999px; background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink); font: 500 14px Inter, sans-serif; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease", "off": "display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 17px; border-radius: 999px; background: var(--surf); color: var(--fg); border: 1px solid var(--line2); font: 400 14px Inter, sans-serif; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease"}, "fCity": {"n": 5, "multi": true, "def": [0], "on": "display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 17px; border-radius: 999px; background: var(--ink); color: var(--on-ink); border: 1px solid var(--ink); font: 500 14px Inter, sans-serif; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease", "off": "display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 17px; border-radius: 999px; background: var(--surf); color: var(--fg); border: 1px solid var(--line2); font: 400 14px Inter, sans-serif; cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease"}}, FILES = [], TOGS = {"fVer": true, "fFast": false, "flt": false}, BINDS = {};
+    Object.keys(BINDS).forEach(function (k) {
+      var v = String(st['v_' + k] || '').trim();
+      R['v_' + k] = v || BINDS[k];
+      R['in_' + k] = function (e) { var o = {}; o['v_' + k] = e && e.target ? e.target.value : ''; self.setState(o); };
+    });
+    var initials = function (t) { var w = String(t || '').trim().split(/\s+/).filter(Boolean); return ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase(); };
+    R.initials = initials;
+    R.stop = function (e) { if (e && e.stopPropagation) e.stopPropagation(); };
+    var selOf = function (g) { var v = st['g_' + g]; return v ? v : G[g].def; };
+    Object.keys(G).forEach(function (g) {
+      var cur = selOf(g), cfg = G[g];
+      R['first_' + g] = cur.length ? cur[0] : -1;
+      for (var i = 0; i < cfg.n; i++) (function (i) {
+        var on = cur.indexOf(i) >= 0;
+        R['cs_' + g + '_' + i] = on ? cfg.on : cfg.off;
+        R['ap_' + g + '_' + i] = on ? 'true' : 'false';
+        R['on_' + g + '_' + i] = on; R['of_' + g + '_' + i] = !on;
+        R['pk_' + g + '_' + i] = function (e) {
+          var c = selOf(g).slice(), at = c.indexOf(i), o = {};
+          if (cfg.multi) { if (at >= 0) c.splice(at, 1); else c.push(i); } else { c = [i]; }
+          o['g_' + g] = c; self.setState(o);
+        };
+      })(i);
+    });
+    FILES.forEach(function (f) {
+      var k = f[0], isImg = f[1];
+      var nm = st['fn_' + k] || '', im = st['fi_' + k] || '';
+      R['fn_' + k] = nm; R['fd_' + k] = !!nm; R['fe_' + k] = !nm;
+      R['fi_' + k] = im; R['fhi_' + k] = !!im; R['fni_' + k] = !im;
+      R['fu_' + k] = function (e) {
+        var file = e && e.target && e.target.files && e.target.files[0];
+        if (!file) return;
+        var o = {}; o['fn_' + k] = file.name; self.setState(o);
+        if (isImg && window.FileReader) {
+          var rd = new FileReader();
+          rd.onload = function () { var o2 = {}; o2['fi_' + k] = rd.result; self.setState(o2); };
+          rd.readAsDataURL(file);
+        }
+      };
+    });
+    Object.keys(TOGS).forEach(function (k) {
+      var v = st['t_' + k]; if (v == null) v = TOGS[k];
+      R['t_' + k] = v; R['tn_' + k] = !v; R['ta_' + k] = v ? 'true' : 'false';
+      R['tg_' + k] = function () { var c = (self.state || {})['t_' + k]; if (c == null) c = TOGS[k]; var o = {}; o['t_' + k] = !c; self.setState(o); };
+      R['sw_' + k] = 'position: relative; width: 46px; height: 28px; flex: none; border-radius: 999px; border: none; cursor: pointer; padding: 0; transition: background .2s ease; background: ' + (v ? 'var(--ink)' : 'var(--fill)');
+      R['sk_' + k] = 'position: absolute; top: 3px; left: ' + (v ? '21px' : '3px') + '; width: 22px; height: 22px; border-radius: 50%; transition: left .2s ease; background: ' + (v ? 'var(--on-ink)' : 'var(--surf)') + '; box-shadow: 0 1px 3px rgba(0,0,0,0.2)';
+    });
+
+    return R;
+  }
+}
+</script>
+</body>
+</html>
