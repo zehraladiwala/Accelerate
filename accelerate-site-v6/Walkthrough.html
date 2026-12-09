@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Accelerate · Walkthrough</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<script src="/dc.js" defer></script>
+</head>
+<body>
+<template id="dc-tpl"><x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter+Tight:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F3EE}
+:root{color-scheme:only light}
+.wk-portal{transition:box-shadow .3s ease}
+.wk-portal:hover{box-shadow:0 0 0 6px rgba(255,255,255,.35),0 24px 50px -20px rgba(0,0,0,.35)}
+.wk-s1 .wk-portal{animation:wkPulse 2.4s ease-in-out infinite}
+@keyframes wkPulse{0%,100%{box-shadow:0 0 0 0 rgba(14,14,14,.35)}50%{box-shadow:0 0 0 18px rgba(14,14,14,0)}}
+.wk-b{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.wk-b:hover{transform:translateY(-2px)}
+@media (max-width: 820px){
+ .wk-c0{left:22px !important;right:22px;top:15vh !important;transform:none !important;width:auto !important;gap:16px !important}
+ .wk-c0 p{display:none}
+ .wk-card1{left:50% !important;top:42% !important;transform:translate(-50%,-50%) rotate(-3deg) scale(.62) !important}
+ .wk-t1{left:22px;right:22px !important;top:11vh !important;width:auto !important;text-align:left !important;align-items:flex-start !important;gap:10px !important}
+ .wk-t1 p,.wk-t3 > span:last-child,.wk-t4 p{display:none}
+ .wk-av2 > span{width:130px !important;height:130px !important;font-size:44px !important}
+ .wk-t3{left:22px !important;top:11vh !important;width:auto !important;gap:12px !important}
+ .wk-r3{left:22px;right:22px !important;top:52% !important;width:auto !important}
+ .wk-r3 > div{padding:12px 0 !important}
+ .wk-t4{left:22px !important;top:11vh !important;width:auto !important;gap:10px !important}
+ .wk-chat4{left:22px;right:22px !important;top:36vh !important;width:auto !important}
+ .wk-hint{display:none !important}
+ .wk-nav{left:22px !important;bottom:20px !important}
+ .wk-lab{display:none}
+}
+@media (prefers-reduced-motion: reduce){.wk-s{transition:opacity .3s ease !important;transform:none !important}.wk-s1 .wk-portal{animation:none}}
+</style>
+</helmet>
+<div class="wk-root" style="position: relative; width: 100%; height: 100vh; min-height: 560px; overflow: hidden; background: #F5F3EE; color: #0E0E0E; font-family: Inter, system-ui, sans-serif; touch-action: none">
+<section class="wk-s wk-s0" aria-hidden="{{ah0}}" style="{{s0}}; background: #F5F3EE; color: #0E0E0E"><div class="wk-c0" style="position: absolute; left: 7vw; top: 50%; transform: translateY(-50%); width: min(600px, 46vw); display: flex; flex-direction: column; gap: 26px">
+<span style="font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #8A877E">A 60-second tour</span>
+<h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(54px, 7.2vw, 120px); line-height: .92; letter-spacing: -0.055em">Raising<br><span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em">Seed to<br>Series B?</span></h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #4A4A45; max-width: 380px">Here is how a founder gets from a blank card to a call with the right investor.</p>
+</div><button type="button" class="wk-portal" aria-label="Zoom in" onClick="{{next}}" style="{{p0}}; background: #D9CFF6"><span style="display: flex; flex-direction: column; align-items: stretch; gap: 14px; width: 100%; height: 100%; padding: 22px; box-sizing: border-box; text-align: left">
+<span style="flex: 1; border-radius: 18px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 92px; letter-spacing: -0.05em; color: rgba(14,14,14,.18)">JD</span>
+<span style="display: flex; flex-direction: column; gap: 3px; color: #0E0E0E"><span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em">John Doe</span><span style="font-size: 14px">Kirana Pay &middot; Seed &middot; Hubli</span></span></span></button><span class="wk-lab" style="{{l0}}">Start here &rarr; tap the card</span></section><section class="wk-s wk-s1" aria-hidden="{{ah1}}" style="{{s1}}; background: #D9CFF6; color: #0E0E0E"><div class="wk-card1" style="position: absolute; left: 8vw; top: 50%; transform: translateY(-50%) rotate(-3deg); width: 400px; border-radius: 30px; background: #FFFFFF; overflow: hidden; box-shadow: 0 50px 80px -40px rgba(40,20,90,.45)">
+<div style="position: relative; height: 300px; background: linear-gradient(160deg, #EDE7FC, #F6CFB5); display: flex; align-items: center; justify-content: center"><span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 130px; letter-spacing: -0.05em; color: rgba(14,14,14,.22)">JD</span>
+<span style="position: absolute; left: 22px; bottom: 18px"><span style="display: block; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.03em">John Doe</span><span style="font-size: 15px">Founder &amp; CEO &middot; Hubli</span></span></div>
+<div style="padding: 22px; display: flex; flex-direction: column; gap: 14px"><span style="font-weight: 600; font-size: 19px">Kirana Pay <span style="font-weight: 400; color: #6B6B66">&middot; credit tracking for corner shops</span></span>
+<span style="display: flex; gap: 8px; flex-wrap: wrap"><span style="display: inline-flex; padding: 7px 14px; border-radius: 999px; background: #D9CFF6; color: #0E0E0E; font-size: 14px; font-weight: 600; white-space: nowrap">Seed</span><span style="display: inline-flex; padding: 7px 14px; border-radius: 999px; background: #D8E7A0; color: #0E0E0E; font-size: 14px; font-weight: 600; white-space: nowrap">Fintech</span><span style="display: inline-flex; padding: 7px 14px; border-radius: 999px; background: #F6CFB5; color: #0E0E0E; font-size: 14px; font-weight: 600; white-space: nowrap">₹1.5 Cr</span></span>
+<span style="display: flex; gap: 8px; align-items: center; font-size: 15px; color: #4A4A45"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M20 6 9 17l-5-5"></path></svg>40 shops using it</span></div></div>
+<div class="wk-t1" style="position: absolute; right: 7vw; top: 16vh; width: min(560px, 42vw); display: flex; flex-direction: column; gap: 22px; text-align: right; align-items: flex-end">
+<span style="font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(14,14,14,.55)">01 &mdash; Your card</span>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(46px, 5.6vw, 92px); line-height: .95; letter-spacing: -0.05em">This is <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em">you,</span><br>to an investor.</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: rgba(14,14,14,.7); max-width: 380px">Every answer you give fills this card. No deck needed to start.</p></div>
+<button type="button" class="wk-portal" aria-label="Zoom in" onClick="{{next}}" style="{{p1}}; background: #0E0E0E"><span style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #FFFFFF"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: #FFFFFF"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span></button><span class="wk-lab" style="{{l1}}">An investor swipes right</span></section><section class="wk-s wk-s2" aria-hidden="{{ah2}}" style="{{s2}}; background: #0E0E0E; color: #FFFFFF"><div class="wk-t2" style="position: absolute; left: 0; right: 0; top: 13vh; text-align: center; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<span style="font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,.55)">02 &mdash; A match</span>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(60px, 9vw, 150px); line-height: .9; letter-spacing: -0.06em">It&rsquo;s a <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em">match.</span></h2></div>
+<div class="wk-av2" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -38%); display: flex; align-items: center">
+<span style="width: 190px; height: 190px; border-radius: 50%; background: #D9CFF6; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 64px; letter-spacing: -0.04em; color: #0E0E0E; border: 6px solid #0E0E0E; transform: rotate(-6deg)">JD</span>
+<span style="width: 190px; height: 190px; margin-left: -40px; border-radius: 50%; overflow: hidden; border: 6px solid #0E0E0E; background: #333; transform: rotate(6deg)"><img src="/img/1b4aa1efeb7dd734a142c7cbee967820.jpg" alt="Meera Iyer" style="width: 100%; height: 100%; object-fit: cover; object-position: center 20%"></span></div>
+<button type="button" class="wk-portal" aria-label="Zoom in" onClick="{{next}}" style="{{p2}}; background: #F6CFB5"><span style="display: flex; align-items: baseline; justify-content: center; gap: 8px; width: 100%; height: 100%; padding-top: 14px; box-sizing: border-box; color: #0E0E0E"><span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; font-size: 58px; line-height: 1">94%</span><span style="font-size: 17px; font-weight: 600">fit</span></span></button><span class="wk-lab" style="{{l2}}">Why? Tap the 94%</span></section><section class="wk-s wk-s3" aria-hidden="{{ah3}}" style="{{s3}}; background: #F6CFB5; color: #0E0E0E"><div class="wk-t3" style="position: absolute; left: 7vw; top: 14vh; width: min(460px, 34vw); display: flex; flex-direction: column; gap: 22px">
+<span style="font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(14,14,14,.55)">03 &mdash; The reasons</span>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(56px, 7vw, 120px); line-height: .9; letter-spacing: -0.055em">Why<br><span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em">94%?</span></h2>
+<span style="display: flex; align-items: center; gap: 12px"><img src="/img/1b4aa1efeb7dd734a142c7cbee967820.jpg" alt="" style="width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: center 20%"><span><span style="display: block; font-weight: 600; font-size: 17px">Meera Iyer</span><span style="font-size: 15px; color: rgba(14,14,14,.65)">Angel investor &middot; Bengaluru</span></span></span></div>
+<div class="wk-r3" style="position: absolute; right: 7vw; top: 50%; transform: translateY(-50%); width: min(620px, 46vw)"><div style="display: grid; grid-template-columns: 56px 1fr; gap: 6px 16px; padding: 22px 0; border-top: 1.5px solid rgba(14,14,14,.18)">
+<span style="font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 10px; color: rgba(14,14,14,.55)">01</span>
+<span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.035em; line-height: 1.05">Backs UPI and payments</span>
+<span></span><span style="font-size: 17px; color: rgba(14,14,14,.65)">She ran payments at a large Indian bank.</span></div><div style="display: grid; grid-template-columns: 56px 1fr; gap: 6px 16px; padding: 22px 0; border-top: 1.5px solid rgba(14,14,14,.18)">
+<span style="font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 10px; color: rgba(14,14,14,.55)">02</span>
+<span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.035em; line-height: 1.05">Writes ₹25L &ndash; 50L cheques</span>
+<span></span><span style="font-size: 17px; color: rgba(14,14,14,.65)">The size of your round.</span></div><div style="display: grid; grid-template-columns: 56px 1fr; gap: 6px 16px; padding: 22px 0; border-top: 1.5px solid rgba(14,14,14,.18)">
+<span style="font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; padding-top: 10px; color: rgba(14,14,14,.55)">03</span>
+<span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(26px, 2.6vw, 40px); letter-spacing: -0.035em; line-height: 1.05">Funds Tier-2 founders</span>
+<span></span><span style="font-size: 17px; color: rgba(14,14,14,.65)">Two of her startups are outside metros.</span></div></div>
+<button type="button" class="wk-portal" aria-label="Zoom in" onClick="{{next}}" style="{{p3}}; background: #D8E7A0"><span style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 100%; padding: 0 26px; box-sizing: border-box; color: #0E0E0E; font-size: 19px; font-weight: 600">Say hi to Meera <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: #0E0E0E"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></button></section><section class="wk-s wk-s4" aria-hidden="{{ah4}}" style="{{s4}}; background: #D8E7A0; color: #0E0E0E"><div class="wk-t4" style="position: absolute; left: 7vw; top: 14vh; width: min(400px, 28vw); display: flex; flex-direction: column; gap: 22px">
+<span style="font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(14,14,14,.55)">04 &mdash; Talk</span>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(50px, 6vw, 104px); line-height: .92; letter-spacing: -0.055em">Both said yes.<br><span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em">So talk.</span></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; color: rgba(14,14,14,.7)">Chat opens only after a match. No cold emails.</p></div>
+<div class="wk-chat4" style="position: absolute; right: 7vw; top: 13vh; width: min(620px, 50vw); display: flex; flex-direction: column; gap: 14px">
+<div style="align-self: flex-start; background: #FFFFFF; border-bottom-left-radius: 8px; max-width: 78%; padding: 18px 22px; border-radius: 26px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4">Kirana Pay caught my eye. How do shops pay today?</div>
+<div style="align-self: flex-end; background: #0E0E0E; color: #FFFFFF; border-bottom-right-radius: 8px; max-width: 78%; padding: 18px 22px; border-radius: 26px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4">A QR sticker. But they can&rsquo;t track credit. We spoke to 40 shop owners.</div>
+<div style="align-self: flex-start; background: #FFFFFF; border-bottom-left-radius: 8px; max-width: 78%; padding: 18px 22px; border-radius: 26px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.4">That&rsquo;s the gap. Pick a time?</div></div>
+<button type="button" class="wk-portal" aria-label="Zoom in" onClick="{{next}}" style="{{p4}}; background: #BFDCEB"><span style="display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; color: #0E0E0E; font-size: 19px; font-weight: 600">Thu &middot; 4:00 pm</span></button><span class="wk-lab" style="{{l4}}">Book it</span></section><section class="wk-s wk-s5" aria-hidden="{{ah5}}" style="{{s5}}; background: #BFDCEB; color: #0E0E0E"><div class="wk-t5" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 26px; padding: 0 24px">
+<span style="font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(14,14,14,.55)">05 &mdash; Call booked</span>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(64px, 10vw, 170px); line-height: .86; letter-spacing: -0.06em">Thursday,<br><span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em">4 pm.</span></h2>
+<p style="margin: 0; font-size: 20px; line-height: 1.5; color: rgba(14,14,14,.72); max-width: 460px">30 minutes with Meera. Your deck goes ahead of you.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+<a href="/01-Sign-up" class="wk-b" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #0E0E0E; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 17px">Build your card <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: #FFFFFF"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<button type="button" onClick="{{restart}}" class="wk-b" style="display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 24px; border-radius: 999px; border: 1.5px solid rgba(14,14,14,.3); background: transparent; color: #0E0E0E; font: 600 17px Inter, sans-serif; cursor: pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"></path></svg>Watch again</button></div></div></section>
+<header style="position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: 22px 32px; z-index: 50; pointer-events: none; {{hdr}}">
+<span style="pointer-events: auto"><a href="/" aria-label="Accelerate home" style="display: flex; align-items: center; gap: 10px; color: currentColor; text-decoration: none"><svg width="30" height="30" viewBox="92 95 889 882" aria-hidden="true" style="flex: none; display: block"><path d="M980.368 974.975L886.54 826.058L670.345 478.829L636.015 418.19L587.785 329.387L462.364 95.1335H92V257.85H317.956C342.598 259.111 359.616 283.493 358.458 305.877C357.194 329.734 338.66 348.755 314.334 349.806L92 349.911V976.761H516.492L516.702 622.702C515.018 592.12 536.816 566.792 566.934 564.585C594.524 562.589 623.799 584.553 623.905 615.345L624.326 976.761H979.842C981.105 976.761 981.316 975.605 980.263 974.975H980.368ZM358.216 885.646C358.216 915.387 331.994 936.406 304.72 936.406C277.867 936.406 251.224 915.072 251.119 886.171L250.487 549.242C250.487 518.87 272.601 494.593 302.719 493.122C330.731 491.861 358.321 514.666 358.321 544.723V885.54L358.216 885.646Z" fill="currentColor"></path></svg></a></span>
+<span style="font: 500 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.08em; text-transform: uppercase; pointer-events: auto">{{count}}</span></header>
+<div class="wk-nav" style="position: absolute; left: 32px; right: 32px; bottom: 26px; display: flex; align-items: center; justify-content: space-between; z-index: 50; {{hdr}}">
+<div style="display: flex; gap: 8px"><button type="button" aria-label="Scene 1" onClick="{{g0}}" style="{{d0}}"></button><button type="button" aria-label="Scene 2" onClick="{{g1}}" style="{{d1}}"></button><button type="button" aria-label="Scene 3" onClick="{{g2}}" style="{{d2}}"></button><button type="button" aria-label="Scene 4" onClick="{{g3}}" style="{{d3}}"></button><button type="button" aria-label="Scene 5" onClick="{{g4}}" style="{{d4}}"></button><button type="button" aria-label="Scene 6" onClick="{{g5}}" style="{{d5}}"></button></div>
+<span class="wk-hint" style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; {{hintStyle}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; stroke: currentColor"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>Scroll, swipe or press &rarr;</span></div>
+</div>
+</x-dc></template>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+
+class Component extends DCLogic {
+  componentDidMount() {
+    var self = this;
+    this._lock = 0;
+    this._step = function (d) {
+      var now = Date.now(); if (now < self._lock) return; self._lock = now + 1100;
+      self.go((self.state.step || 0) + d);
+    };
+    this._onKey = function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown' || e.key === 'Enter') { if (e.preventDefault) e.preventDefault(); self._step(1); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { if (e.preventDefault) e.preventDefault(); self._step(-1); }
+      if (e.key === 'Escape' || e.key === 'Home') self.go(0);
+    };
+    this._onWheel = function (e) { if (Math.abs(e.deltaY) < 12) return; if (e.preventDefault) e.preventDefault(); self._step(e.deltaY > 0 ? 1 : -1); };
+    this._ty = null;
+    this._onTs = function (e) { self._ty = e.touches && e.touches[0] ? e.touches[0].clientY : null; };
+    this._onTe = function (e) { if (self._ty == null) return; var y = e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY : self._ty; var dy = self._ty - y; self._ty = null; if (Math.abs(dy) > 40) self._step(dy > 0 ? 1 : -1); };
+    this._onResize = function () { self.setState({ _w: window.innerWidth, _h: window.innerHeight }); };
+    try {
+      window.addEventListener('keydown', this._onKey);
+      window.addEventListener('wheel', this._onWheel, { passive: false });
+      window.addEventListener('touchstart', this._onTs, { passive: true });
+      window.addEventListener('touchend', this._onTe, { passive: true });
+      window.addEventListener('resize', this._onResize);
+    } catch (e) {}
+    this._onResize();
+  }
+  componentWillUnmount() {
+    try {
+      window.removeEventListener('keydown', this._onKey); window.removeEventListener('wheel', this._onWheel);
+      window.removeEventListener('touchstart', this._onTs); window.removeEventListener('touchend', this._onTe);
+      window.removeEventListener('resize', this._onResize);
+    } catch (e) {}
+  }
+  go(n) {
+    var cur = this.state.step || 0;
+    if (n < 0) n = 0; if (n > 5) n = 5; if (n === cur) return;
+    this.setState({ step: n, dir: n > cur ? 1 : -1 });
+  }
+  renderVals() {
+    var self = this, st = this.state || {}, R = {};
+    var step = st.step || 0, dir = st.dir || 1;
+    var vw = st._w || (typeof window !== 'undefined' ? window.innerWidth : 1440) || 1440;
+    var vh = st._h || (typeof window !== 'undefined' ? window.innerHeight : 900) || 900;
+    var nar = vw < 820;
+    var P = nar ? [
+      [vw / 2 - 130, vh * 0.50, 260, 300],
+      [vw / 2 - 52, vh * 0.78, 104, 104],
+      [vw / 2 - 105, vh * 0.66, 210, 84],
+      [vw / 2 - 150, vh * 0.84, 300, 76],
+      [vw / 2 - 120, vh * 0.80, 240, 72]
+    ] : [
+      [vw * 0.60, vh / 2 - 220, 360, 440],
+      [vw * 0.56, vh * 0.60, 140, 140],
+      [vw / 2 - 125, vh / 2 + 150, 250, 100],
+      [vw * 0.07, vh * 0.76, 340, 88],
+      [vw * 0.93 - 300, Math.min(vh * 0.13 + 350, vh * 0.78), 300, 86]
+    ];
+    var EASE = 'cubic-bezier(.76,0,.24,1)';
+    for (var i = 0; i < 6; i++) {
+      var s = 'position: absolute; inset: 0; overflow: hidden; will-change: transform, opacity; ';
+      if (i < step) {
+        var p = P[i], ox = p[0] + p[2] / 2, oy = p[1] + p[3] / 2;
+        var z = 1.35 * Math.max(vw / p[2], vh / p[3]);
+        s += 'transform-origin: ' + ox.toFixed(0) + 'px ' + oy.toFixed(0) + 'px; transform: scale(' + z.toFixed(2) + '); opacity: 0; pointer-events: none; z-index: ' + (i === step - 1 ? 30 : 1) + '; ';
+        s += 'transition: transform 1.05s ' + EASE + ', opacity .3s ease ' + (i === step - 1 ? '.78s' : '0s') + '; ';
+      } else if (i === step) {
+        s += 'transform: none; opacity: 1; z-index: ' + (dir > 0 ? 20 : 30) + '; ';
+        s += dir > 0 ? 'transition: transform .8s cubic-bezier(.2,.8,.2,1) .7s, opacity .45s ease .72s; ' : 'transition: transform 1.05s ' + EASE + ', opacity .25s ease; ';
+        if (i > 0) { var q = P[i - 1]; s += 'transform-origin: ' + (q[0] + q[2] / 2).toFixed(0) + 'px ' + (q[1] + q[3] / 2).toFixed(0) + 'px; '; }
+      } else {
+        s += 'transform: scale(.9); opacity: 0; pointer-events: none; z-index: ' + (i === step + 1 && dir < 0 ? 25 : 1) + '; ';
+        s += 'transition: transform .7s ' + EASE + ', opacity .35s ease; ';
+      }
+      R['s' + i] = s;
+      R['ah' + i] = i === step ? 'false' : 'true';
+      if (i < 5) {
+        var pp = P[i];
+        R['p' + i] = 'position: absolute; left: ' + pp[0].toFixed(0) + 'px; top: ' + pp[1].toFixed(0) + 'px; width: ' + pp[2] + 'px; height: ' + pp[3] + 'px; border: none; padding: 0; margin: 0; cursor: zoom-in; border-radius: ' + (i === 1 ? '50%' : (i === 0 ? '34px' : '999px')) + '; font: inherit; z-index: 5';
+        R['l' + i] = 'position: absolute; left: ' + pp[0].toFixed(0) + 'px; top: ' + (pp[1] + pp[3] + 14).toFixed(0) + 'px; width: ' + Math.max(pp[2], 220) + 'px; font: 500 13px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; opacity: .6; z-index: 5';
+      }
+    }
+    var dark = step === 2;
+    R.hdr = 'color: ' + (dark ? '#FFFFFF' : '#0E0E0E') + '; transition: color .4s ease .6s';
+    R.count = '0' + (step + 1) + ' / 06';
+    for (var d = 0; d < 6; d++) {
+      (function (d) { R['g' + d] = function () { self.go(d); }; })(d);
+      R['d' + d] = 'height: 8px; width: ' + (d === step ? '30px' : '8px') + '; border-radius: 8px; border: none; padding: 0; cursor: pointer; color: inherit; background: currentColor; opacity: ' + (d === step ? '1' : '.3') + '; transition: width .4s ease, opacity .4s ease';
+    }
+    R.hintStyle = 'opacity: ' + (step === 5 ? '0' : '.7') + '; transition: opacity .4s ease';
+    R.next = function () { self.go((self.state.step || 0) + 1); };
+    R.restart = function () { self.go(0); };
+    return R;
+  }
+}
+
+</script>
+</body>
+</html>
